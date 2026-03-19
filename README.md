@@ -1,7 +1,9 @@
-# Terraform Project 1 - EC2 Starter Lab
+# Terraform Project 2 - VPC & EC2 Infrastructure
 
 ## Overview
-This project provisions an AWS EC2 instance using Terraform, including a security group for SSH access. It demonstrates core Infrastructure as Code (IaC) concepts such as variables, outputs, and resource dependencies.
+This project provisions a custom AWS network infrastructure using Terraform. It includes a VPC, public subnet, internet gateway, route table, and an EC2 instance deployed within the network.
+
+The project demonstrates core Infrastructure as Code (IaC) concepts along with basic AWS networking.
 
 ## Resources Created
 - AWS VPC
@@ -20,12 +22,15 @@ This project provisions a custom AWS network setup:
 - A route table directing traffic (0.0.0.0/0 → IGW)
 - A security group allowing SSH access
 - An EC2 instance deployed within the public subnet
+- EC2 instance uses dynamically retrieved latest Amazon Linux AMI
 
 ## Skills Practiced
-- Provider configuration
-- Variables and outputs
+- Terraform workflow (init, plan, apply, destroy)
+- Variables and outputs for reusable configurations
 - Resource creation and dependency management
-- Terraform workflow: init, plan, apply, destroy
+- AWS networking fundamentals (VPC, subnet, route tables, internet gateway)
+- Using data sources for dynamic resource configuration (latest AMI lookup)
+- Debugging infrastructure issues (VPC and security group mismatch)
 
 ## How to run
 - terraform init
@@ -37,18 +42,6 @@ To destroy resources:
 - terraform destroy
 
 ## Challenges & Fixes
-
-### Issue: Terraform validation error after renaming resource
-- I changed the EC2 resource name from "web" to "myEC2"
-- Did not update references in outputs.tf
-
-### Fix:
-- Updated output references to match new resource name:
-  aws_instance.myEC2.public_ip
-
-### Lesson Learned:
-- Terraform references must match exactly
-- Renaming resources requires updating all dependent references
 
 ### Issue: Security group and subnet in different VPCs
 - EC2 failed to launch due to mismatch between subnet and security group
